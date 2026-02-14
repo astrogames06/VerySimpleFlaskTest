@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/static/lib/axios.min.js"></script>
+    <script src="/static/lib/jquery.min.js"></script>
+    <title>Test flask</title>
+</head>
+<body>
+    <h1 id="title">NOTHING HERE YET!</h1>
+    <button id="btn" onclick="send_msg()">PRESS</button>
+
+    <script>
+        async function send_msg() {
+            const res = await axios.post("/secret", {
+                msg: "NOGIN"
+            });
+
+            const data = res.data;
+            $("#title").text(data);
+        }
+    </script>
+</body>
+</html>
